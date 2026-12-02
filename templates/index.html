@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoodScan — Facial Mood Scanner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="grid-overlay"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◈</span>
+    <span class="brand-text">MOOD<span class="accent">SCAN</span></span>
+  </div>
+  <div class="status-chip" id="statusChip">
+    <span class="dot"></span> <span id="statusText">SYSTEM IDLE</span>
+  </div>
+</header>
+
+<main class="stage">
+
+  <!-- LEFT: Scanner -->
+  <section class="scanner-panel">
+    <div class="scan-frame" id="scanFrame">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+      <div class="scan-line" id="scanLine"></div>
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="canvas" hidden></canvas>
+      <div class="no-face-msg" id="noFaceMsg">NO FACE IN FRAME</div>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="btn btn-primary">▶ START CAMERA</button>
+      <button id="scanBtn" class="btn btn-ghost" disabled>⟳ SCAN NOW</button>
+      <label class="toggle">
+        <input type="checkbox" id="autoScanToggle">
+        <span>Auto-scan every 4s</span>
+      </label>
+    </div>
+  </section>
+
+  <!-- RIGHT: Readout -->
+  <section class="readout-panel">
+    <div class="readout-header">
+      <span class="eyebrow">MOOD READOUT</span>
+      <span class="timestamp" id="timestamp">--:--:--</span>
+    </div>
+
+    <div class="mood-result" id="moodResult">
+      <div class="mood-emoji" id="moodEmoji">◌</div>
+      <div class="mood-info">
+        <div class="mood-label" id="moodLabel">AWAITING SCAN</div>
+        <div class="confidence-row">
+          <div class="confidence-bar-track">
+            <div class="confidence-bar-fill" id="confidenceFill"></div>
+          </div>
+          <span class="confidence-value" id="confidenceValue">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="breakdown" id="breakdown">
+      <span class="eyebrow">EMOTION BREAKDOWN</span>
+      <div class="bars" id="bars"></div>
+    </div>
+
+    <div class="suggestions" id="suggestionsBox" hidden>
+      <span class="eyebrow">SUGGESTED FOR YOU</span>
+      <p class="grounding-line" id="groundingLine"></p>
+      <ul id="suggestionsList"></ul>
+    </div>
+
+    <div class="log">
+      <span class="eyebrow">SCAN LOG</span>
+      <ul id="logList"><li class="log-empty">No scans yet</li></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  Local, private, on-device inference — your camera feed never leaves this machine.
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
